@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8207:8207"      # Config API Server
+      - "6011:6011/udp"  # Data Receiving Port
+      - "6012:6012/udp"  # Target Registration Port
+    volumes:
+      - recordings_data:/app/recordings
+    restart: always
+
+volumes:
+  recordings_data:
